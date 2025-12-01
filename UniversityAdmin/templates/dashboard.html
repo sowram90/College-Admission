@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - University Admin{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Dashboard</h1>
+    
+    <div class="stats-container" id="statsContainer">
+        <div class="stat-card">
+            <div class="stat-icon schools">
+                <i class="fas fa-school"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Total Schools</h3>
+                <p class="stat-number" id="totalSchools">0</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon students">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Total Students</h3>
+                <p class="stat-number" id="totalStudents">0</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon staff">
+                <i class="fas fa-id-badge"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Total Staff</h3>
+                <p class="stat-number" id="totalStaff">0</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon active">
+                <i class="fas fa-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Active Users</h3>
+                <p class="stat-number" id="activeUsers">0</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="recent-activity">
+            <h2>Recent Activity</h2>
+            <ul id="activityList">
+                <li>System initialized successfully</li>
+                <li>Database connected</li>
+                <li>Ready for operations</li>
+            </ul>
+        </div>
+
+        <div class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-buttons">
+                <a href="/schools" class="btn btn-outline">View Schools</a>
+                <a href="/accounts" class="btn btn-outline">Manage Accounts</a>
+                <a href="#" class="btn btn-outline">Generate Reports</a>
+                <a href="#" class="btn btn-outline">Send Alerts</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Load dashboard statistics
+    fetch('/api/stats')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('totalSchools').textContent = data.total_schools;
+            document.getElementById('totalStudents').textContent = data.total_students;
+            document.getElementById('totalStaff').textContent = data.total_staff;
+            document.getElementById('activeUsers').textContent = data.active_users;
+        });
+</script>
+{% endblock %}

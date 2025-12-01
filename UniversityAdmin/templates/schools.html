@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Schools - University Admin{% endblock %}
+
+{% block content %}
+<div class="schools-page">
+    <div class="page-header">
+        <h1>Schools Management</h1>
+        <button class="btn btn-primary" onclick="showAddSchoolForm()">
+            <i class="fas fa-plus"></i> Add School
+        </button>
+    </div>
+
+    <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search schools..." class="search-input">
+        <select id="typeFilter" class="filter-select">
+            <option value="">All Types</option>
+            <option value="primary">Primary</option>
+            <option value="secondary">Secondary</option>
+            <option value="tertiary">Tertiary</option>
+        </select>
+    </div>
+
+    <div class="schools-grid" id="schoolsGrid">
+        <div class="school-card">
+            <img src="/static/images/default.jpg" alt="School" class="school-image">
+            <div class="school-info">
+                <h3>Sample School</h3>
+                <p class="school-type">Secondary School</p>
+                <p class="school-address"><i class="fas fa-map-marker-alt"></i> City Location</p>
+                <div class="school-actions">
+                    <button class="btn btn-small btn-primary">Edit</button>
+                    <button class="btn btn-small btn-danger">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit School Modal -->
+    <div id="schoolModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add School</h2>
+                <button class="close-btn" onclick="closeAddSchoolForm()">&times;</button>
+            </div>
+            <form id="schoolForm">
+                <div class="form-group">
+                    <label for="schoolName">School Name</label>
+                    <input type="text" id="schoolName" required>
+                </div>
+                <div class="form-group">
+                    <label for="schoolType">School Type</label>
+                    <select id="schoolType" required>
+                        <option value="">Select Type</option>
+                        <option value="primary">Primary</option>
+                        <option value="secondary">Secondary</option>
+                        <option value="tertiary">Tertiary</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="schoolAddress">Address</label>
+                    <input type="text" id="schoolAddress" required>
+                </div>
+                <div class="form-group">
+                    <label for="schoolDescription">Description</label>
+                    <textarea id="schoolDescription" rows="4"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeAddSchoolForm()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/schools.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Accounts - University Admin{% endblock %}
+
+{% block content %}
+<div class="accounts-page">
+    <div class="page-header">
+        <h1>Account Management</h1>
+        <button class="btn btn-primary" onclick="showAddAccountForm()">
+            <i class="fas fa-plus"></i> Add Account
+        </button>
+    </div>
+
+    <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search accounts..." class="search-input">
+        <select id="statusFilter" class="filter-select">
+            <option value="">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="pending">Pending</option>
+        </select>
+    </div>
+
+    <table class="accounts-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Name</th>
+                <th>Telephone</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="accountsTableBody">
+            <tr>
+                <td>1</td>
+                <td>sample_user</td>
+                <td>Sample User</td>
+                <td>+1234567890</td>
+                <td><span class="badge active">Active</span></td>
+                <td>2025-01-01</td>
+                <td>
+                    <button class="btn btn-small btn-primary">Edit</button>
+                    <button class="btn btn-small btn-danger">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Add/Edit Account Modal -->
+    <div id="accountModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Account</h2>
+                <button class="close-btn" onclick="closeAddAccountForm()">&times;</button>
+            </div>
+            <form id="accountForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email">
+                </div>
+                <div class="form-group">
+                    <label for="telephone">Telephone</label>
+                    <input type="tel" id="telephone" required>
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeAddAccountForm()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/accounts.js') }}"></script>
+{% endblock %}

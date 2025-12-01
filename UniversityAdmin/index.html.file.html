@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Admin System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--secondary);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Hero */
+        .hero {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: #bdc3c7;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* Table */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .table thead {
+            background: var(--primary);
+            color: white;
+        }
+
+        .table th, .table td {
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        .table tbody tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .input-group input {
+            flex: 1;
+        }
+
+        .search-results {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .result-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .result-item:hover {
+            background: #f9f9f9;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                University Admin
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')" class="nav-link active">Home</a></li>
+                <li><a onclick="showPage('dashboard')" class="nav-link">Dashboard</a></li>
+                <li><a onclick="showPage('schools')" class="nav-link">Schools</a></li>
+                <li><a onclick="showPage('accounts')" class="nav-link">Accounts</a></li>
+                <li><a onclick="showPage('contact')" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="container">
+            <div class="hero">
+                <h1>Welcome to University Admin System</h1>
+                <p>Manage schools, accounts, and institutional data efficiently</p>
+                <div>
+                    <button class="btn btn-primary" onclick="showPage('dashboard')">
+                        <i class="fas fa-chart-bar"></i> View Dashboard
+                    </button>
+                    <button class="btn btn-secondary" onclick="showPage('schools')" style="margin-left: 1rem;">
+                        <i class="fas fa-school"></i> Manage Schools
+                    </button>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <i class="fas fa-school"></i>
+                    <h3>School Management</h3>
+                    <p>Add, edit, and manage schools with comprehensive details including type, address, and features.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-users"></i>
+                    <h3>Account Management</h3>
+                    <p>Create and manage user accounts with secure authentication and verification systems.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Analytics & Reports</h3>
+                    <p>View detailed statistics and generate comprehensive reports for institutional data.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-bell"></i>
+                    <h3>Notifications</h3>
+                    <p>Send alerts, announcements, and messages to users through multiple channels.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page">
+        <div class="container">
+            <h1 style="color: white; margin-bottom: 2rem;">Dashboard</h1>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number" id="totalSchools">45</div>
+                    <div class="stat-label"><i class="fas fa-school"></i> Total Schools</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="totalStudents">12500</div>
+                    <div class="stat-label"><i class="fas fa-users"></i> Total Students</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="totalStaff">890</div>
+                    <div class="stat-label"><i class="fas fa-id-badge"></i> Total Staff</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="activeUsers">3450</div>
+                    <div class="stat-label"><i class="fas fa-check-circle"></i> Active Users</div>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h2 style="color: var(--primary); margin-bottom: 1rem;">Recent Activity</h2>
+                <ul style="list-style: none;">
+                    <li style="padding: 0.75rem 0; border-bottom: 1px solid #eee;">
+                        <i class="fas fa-check" style="color: var(--success);"></i> System initialized successfully
+                    </li>
+                    <li style="padding: 0.75rem 0; border-bottom: 1px solid #eee;">
+                        <i class="fas fa-database" style="color: var(--secondary);"></i> Database connected and ready
+                    </li>
+                    <li style="padding: 0.75rem 0;">
+                        <i class="fas fa-rocket" style="color: var(--warning);"></i> Application running smoothly
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schools Page -->
+    <div id="schools" class="page">
+        <div class="container">
+            <h1 style="color: white; margin-bottom: 2rem;">Schools Management</h1>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <input type="text" id="schoolSearch" placeholder="Search schools..." style="flex: 1; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+                    <button class="btn btn-primary" onclick="openSchoolModal()">
+                        <i class="fas fa-plus"></i> Add School
+                    </button>
+                </div>
+            </div>
+
+            <div class="cards-grid" id="schoolsGrid">
+                <div class="card">
+                    <h3>Lincoln High School</h3>
+                    <p style="color: var(--secondary); margin: 0.5rem 0;">Secondary School</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Downtown, City Center</p>
+                    <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" style="flex: 1; justify-content: center;">Edit</button>
+                        <button class="btn btn-danger" style="flex: 1; justify-content: center;">Delete</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Central University</h3>
+                    <p style="color: var(--secondary); margin: 0.5rem 0;">Tertiary Institution</p>
+                    <p><i class="fas fa-map-marker-alt"></i> North Campus</p>
+                    <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" style="flex: 1; justify-content: center;">Edit</button>
+                        <button class="btn btn-danger" style="flex: 1; justify-content: center;">Delete</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Valley Primary</h3>
+                    <p style="color: var(--secondary); margin: 0.5rem 0;">Primary School</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Valley District</p>
+                    <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" style="flex: 1; justify-content: center;">Edit</button>
+                        <button class="btn btn-danger" style="flex: 1; justify-content: center;">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accounts Page -->
+    <div id="accounts" class="page">
+        <div class="container">
+            <h1 style="color: white; margin-bottom: 2rem;">Accounts Management</h1>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <div style="display: flex; gap: 1rem;">
+                    <input type="text" id="accountSearch" placeholder="Search accounts..." style="flex: 1; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+                    <button class="btn btn-primary" onclick="openAccountModal()">
+                        <i class="fas fa-plus"></i> Add Account
+                    </button>
+                </div>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="accountsTable">
+                    <tr>
+                        <td>1</td>
+                        <td>john_admin</td>
+                        <td>John Doe</td>
+                        <td>john@university.edu</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="font-size: 0.85rem;">Edit</button>
+                            <button class="btn btn-danger" style="font-size: 0.85rem;">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>jane_manager</td>
+                        <td>Jane Smith</td>
+                        <td>jane@university.edu</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="font-size: 0.85rem;">Edit</button>
+                            <button class="btn btn-danger" style="font-size: 0.85rem;">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>bob_user</td>
+                        <td>Bob Johnson</td>
+                        <td>bob@university.edu</td>
+                        <td><span class="badge badge-warning">Pending</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="font-size: 0.85rem;">Edit</button>
+                            <button class="btn btn-danger" style="font-size: 0.85rem;">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="container">
+            <div class="form-container">
+                <h1 style="color: var(--primary); margin-bottom: 2rem;">Contact Us</h1>
+                <form onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Your message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="schoolModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add School</h2>
+                <button class="close-btn" onclick="closeSchoolModal()">&times;</button>
+            </div>
+            <form onsubmit="handleAddSchool(event)">
+                <div class="form-group">
+                    <label>School Name</label>
+                    <input type="text" placeholder="Enter school name" required>
+                </div>
+                <div class="form-group">
+                    <label>School Type</label>
+                    <select required>
+                        <option value="">Select type</option>
+                        <option value="primary">Primary School</option>
+                        <option value="secondary">Secondary School</option>
+                        <option value="tertiary">Tertiary Institution</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" placeholder="Enter address" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea placeholder="Enter description" rows="3"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center;">Save</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1; justify-content: center;" onclick="closeSchoolModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="accountModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Account</h2>
+                <button class="close-btn" onclick="closeAccountModal()">&times;</button>
+            </div>
+            <form onsubmit="handleAddAccount(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter password" required>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center;">Create</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1; justify-content: center;" onclick="closeAccountModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 University Admin System. All rights reserved. | Built with <i class="fas fa-heart" style="color: #e74c3c;"></i></p>
+    </footer>
+
+    <script>
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Modal functions
+        function openSchoolModal() {
+            document.getElementById('schoolModal').classList.add('show');
+        }
+
+        function closeSchoolModal() {
+            document.getElementById('schoolModal').classList.remove('show');
+        }
+
+        function openAccountModal() {
+            document.getElementById('accountModal').classList.add('show');
+        }
+
+        function closeAccountModal() {
+            document.getElementById('accountModal').classList.remove('show');
+        }
+
+        // Form handlers
+        function handleAddSchool(e) {
+            e.preventDefault();
+            alert('School added successfully!');
+            closeSchoolModal();
+        }
+
+        function handleAddAccount(e) {
+            e.preventDefault();
+            alert('Account created successfully!');
+            closeAccountModal();
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            alert('Message sent successfully! We will contact you soon.');
+            e.target.reset();
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            let schoolModal = document.getElementById('schoolModal');
+            let accountModal = document.getElementById('accountModal');
+            
+            if (event.target === schoolModal) {
+                schoolModal.classList.remove('show');
+            }
+            if (event.target === accountModal) {
+                accountModal.classList.remove('show');
+            }
+        }
+    </script>
+</body>
+</html>
